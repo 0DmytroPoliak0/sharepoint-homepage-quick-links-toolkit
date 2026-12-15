@@ -1,0 +1,532 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.myFavourites {
+  padding: 20px 16px 24px;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  background: #f4f7f9;
+  border-radius: 2px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #323130;
+}
+
+.manageButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  color: #323130;
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.manageIconWrap {
+  position: relative;
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+}
+
+.manageIconPerson {
+  font-size: 22px;
+  color: #323130;
+}
+
+.manageIconGear {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  font-size: 12px;
+  color: #605e5c;
+  background: #f4f7f9;
+  border-radius: 50%;
+}
+
+.gridSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reorderHint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.tileGridReorderable {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px 2px 8px;
+}
+
+$tile-size: 92px;
+
+.tileGrid {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.tileGridView,
+.tileGridManage {
+  .tile {
+    width: 100%;
+    max-width: $tile-size;
+    min-height: $tile-size;
+    aspect-ratio: 1;
+  }
+}
+
+.tile {
+  position: relative;
+  background: #fff;
+  border: 1px solid #d2d0ce;
+  border-radius: 2px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: #0078d4;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    transform: translateY(-2px);
+    z-index: 1;
+  }
+}
+
+.tileView {
+  padding: 6px;
+}
+
+.tileManage {
+  padding: 4px;
+}
+
+.tileLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  padding: 6px 4px;
+  box-sizing: border-box;
+  min-width: 0;
+
+  &:hover .tileTitle {
+    color: "[theme:link, default:#03787c]";
+    color: var(--link);
+  }
+}
+
+.tileManage .tileLink {
+  padding-top: 22px;
+  padding-bottom: 4px;
+}
+
+.tileTitle {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #323130;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.tileTopBar {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.tileTopBar .tileActions {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.tileInternalInBar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.tileInternalBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.tileInternalIcon {
+  font-size: 14px;
+  color: #605e5c;
+  line-height: 1;
+}
+
+.tileDescription {
+  font-size: 10px;
+  line-height: 1.2;
+  color: #605e5c;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  width: 100%;
+}
+
+.tileSupport {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #8a8886;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #323130;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background: #fff;
+
+  .tileView:hover & {
+    opacity: 1;
+  }
+
+  &:hover {
+    border-color: #323130;
+    background: #f3f2f1;
+  }
+}
+
+.tileActions {
+  display: flex;
+  gap: 0;
+}
+
+.tileEdit,
+.tileDelete {
+  width: 28px;
+  height: 28px;
+}
+
+.tileSelected {
+  border-color: #0078d4;
+  box-shadow: 0 0 0 1px #0078d4;
+}
+
+.tileDraggable {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.tileDragging {
+  opacity: 0.45;
+  transform: scale(0.96);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.tileDropTarget {
+  border-color: #0078d4;
+  box-shadow: 0 0 0 2px #0078d4;
+  background: #f3f9fd;
+}
+
+.tileDragHandle {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #8a8886;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.editSection {
+  border: 1px solid #edebe9;
+  border-radius: 4px;
+  padding: 16px;
+  background: #faf9f8;
+}
+
+.tileNewBadge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #d83b01;
+  color: #fff;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.pagerChevron {
+  width: 28px;
+  height: 28px;
+  color: #323130;
+
+  &:disabled {
+    color: #c8c6c4;
+  }
+}
+
+.pagerDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pagerDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid #8a8886;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: #323130;
+  }
+}
+
+.pagerDotActive {
+  background: #323130;
+  border-color: #323130;
+}
+
+.emptyState {
+  color: #605e5c;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.manageAddSection {
+  border-top: 1px solid #edebe9;
+  padding-top: 16px;
+}
+
+.manageAddHeading {
+  margin-bottom: 12px;
+}
+
+.addFavouritesPivot {
+  margin-top: 4px;
+}
+
+.addTabPanel {
+  padding-top: 16px;
+  min-width: 0;
+}
+
+.manualFormActions {
+  margin-top: 20px;
+}
+
+.internalCheckbox {
+  margin-bottom: 4px;
+}
+
+.catalogGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 92px));
+  gap: 8px;
+  justify-content: start;
+  margin-top: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px 2px 8px;
+}
+
+.catalogCard {
+  position: relative;
+  background: #fff;
+  border: 1px solid #d2d0ce;
+  border-radius: 2px;
+  width: 92px;
+  min-height: 92px;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: #0078d4;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    transform: translateY(-2px);
+    z-index: 1;
+
+    .catalogCardAdd {
+      opacity: 1;
+    }
+
+    .catalogCardHelp {
+      opacity: 1;
+    }
+  }
+}
+
+.catalogCardMain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 4px 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box;
+  min-width: 0;
+
+  &:hover {
+    .catalogCardTitle {
+      color: "[theme:link, default:#03787c]";
+      color: var(--link);
+    }
+  }
+}
+
+.catalogCardTitle {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #323130;
+  text-align: center;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.catalogCardDesc {
+  font-size: 10px;
+  line-height: 1.2;
+  color: #605e5c;
+  text-align: center;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.catalogCardAdd {
+  position: absolute !important;
+  right: 2px;
+  bottom: 2px;
+  opacity: 0.85;
+  background: #fff !important;
+}
+
+.catalogCardHelp {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #8a8886;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #323130;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  background: #fff;
+
+  &:hover {
+    border-color: #323130;
+    background: #f3f2f1;
+  }
+}
+
+.catalogEmpty {
+  padding: 12px 4px;
+  color: #605e5c;
+  margin: 12px 0 0;
+}

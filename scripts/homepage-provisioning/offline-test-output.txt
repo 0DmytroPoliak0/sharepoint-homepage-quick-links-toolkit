@@ -1,0 +1,210 @@
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAsDraft: Verified one button at top, existing content/order, and required publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAndRepublished: Verified one button at top, existing content/order, and required publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAndRepublished: Verified one button at top, existing content/order, and required publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAsDraft: Verified one button at top, existing content/order, and required publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AlreadyPresent: One button is already at the top of the vertical section; no save or publication.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AlreadyPresent: One button is already at the top of the vertical section; no save or publication.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAsDraft: Verified one button at top, existing content/order, and required publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAsDraft: Verified one button at top, existing content/order, and required publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Homepage already contains 2 instances of the button. Resolve duplicates manually.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Expected one existing vertical section; found 0. Review the layout manually.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Required button component is not available on this site. Check its app deployment separately using PulseHubApps.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Target web-part version differs from the reference. Align app versions before rollout.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Homepage is checked out. Check it in before running.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Homepage is locked by an editor: .
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Homepage has a publishing schedule. Review it before running.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Site Pages requires approval; use its approval workflow.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Site Pages requires checkout; review the library settings/workflow.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Major and minor versions are required to preserve draft publication state.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Current account cannot edit this homepage.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Target is not directly associated with the configured Pulse hub.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Revalidate : Homepage or publication state changed after preflight; run a new dry run.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  NeedsReviewAfterWrite: SaveAttempted : Exception calling "Save" with "0" argument(s): "Simulated save failure"
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  NeedsReviewAfterWrite: PublishAttempted : Exception calling "Publish" with "1" argument(s): "Simulated publish failure"
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  NeedsReviewAfterWrite: VerifySavedDraft : Unexpected page control count: expected 3, observed 2.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  NeedsReviewAfterWrite: Verification : Never-published homepage did not remain a draft.
+Mode: DryRun. Reports: workspace
+[1/2] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+[2/2] https://example.sharepoint.com/sites/technology
+  AlreadyPresent: One button is already at the top of the vertical section; no save or publication.
+Mode: DryRun. Reports: workspace
+[1/3] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+[2/3] https://example.sharepoint.com/sites/pulse
+  WouldAdd: Would save as an unpublished draft.
+[3/3] https://example.sharepoint.com/sites/technology
+  AlreadyPresent: One button is already at the top of the vertical section; no save or publication.
+Mode: DryRun. Reports: workspace
+LookupRegisteredHub (https://example-admin.sharepoint.com): Attempted to perform an unauthorized operation.
+Automatic hub discovery requires access to the SharePoint tenant administration site. Check the signed-in account and its active SharePoint admin access. To inspect known associated sites without tenant discovery, use -SiteUrl or -SiteListPath; each target still has its hub membership checked. An explicit selection does not establish full-hub coverage.
+Mode: DryRun. Reports: workspace
+ConnectAdminSite (https://example-admin.sharepoint.com): Attempted to perform an unauthorized operation.
+Automatic hub discovery requires access to the SharePoint tenant administration site. Check the signed-in account and its active SharePoint admin access. To inspect known associated sites without tenant discovery, use -SiteUrl or -SiteListPath; each target still has its hub membership checked. An explicit selection does not establish full-hub coverage.
+Mode: DryRun. Reports: workspace
+LookupRegisteredHub (https://example-admin.sharepoint.com): Attempted to perform an unauthorized operation.
+Automatic hub discovery requires access to the SharePoint tenant administration site. Check the signed-in account and its active SharePoint admin access. To inspect known associated sites without tenant discovery, use -SiteUrl or -SiteListPath; each target still has its hub membership checked. An explicit selection does not establish full-hub coverage.
+Mode: DryRun. Reports: workspace
+DiscoverHubSites (https://example-admin.sharepoint.com): Attempted to perform an unauthorized operation.
+Automatic hub discovery requires access to the SharePoint tenant administration site. Check the signed-in account and its active SharePoint admin access. To inspect known associated sites without tenant discovery, use -SiteUrl or -SiteListPath; each target still has its hub membership checked. An explicit selection does not establish full-hub coverage.
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+Mode: DryRun. Reports: workspace
+ReadReferenceHomepage (https://example.sharepoint.com/sites/technology): Attempted to perform an unauthorized operation.
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  WouldAdd: Would save as an unpublished draft.
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/technology
+  AlreadyPresent: One button is already at the top of the vertical section; no save or publication.
+Mode: DryRun. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  Blocked: Inspect : Reference button properties differ from package defaults. Review Component.json; provide a reviewed shared properties JSON with -WebPartPropertiesPath before adding buttons.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAsDraft: Verified one button at top, existing content/order, and required publication state.
+Mode: DryRun. Reports: workspace
+ResolveReferenceComponent (https://example.sharepoint.com/sites/technology): Expected one available web part with exact title 'Wrong title'; found 0. Inspect ReferenceComponents.csv. No component ID will be guessed.
+Mode: Apply. Reports: workspace
+[1/1] https://example.sharepoint.com/sites/department
+  AppliedAsDraft: Verified one button at top, existing content/order, and required publication state.
+
+Test                                                                                   Passed Message
+----                                                                                   ------ -------
+Default dry run plans an add with zero saves/publications                                True 
+Apply plus DryRun still makes no writes                                                  True 
+Apply plus WhatIf still makes no writes                                                  True 
+Never-published page stays a draft                                                       True 
+Published page is saved and republished once                                             True 
+Published page with later draft is explicitly reported and republished                   True 
+Rerun after add does not save or publish again                                           True 
+Existing button already at top is untouched                                              True 
+Existing button in main section is moved without duplication                             True 
+Existing button lower in vertical section moves to top                                   True 
+Duplicate existing buttons block changes                                                 True 
+Missing vertical section blocks changes                                                  True 
+Unavailable component blocks add                                                         True 
+Target component version mismatch blocks add                                             True 
+Checked out homepage is blocked                                                          True 
+Editor lock blocks changes                                                               True 
+Scheduled homepage is blocked                                                            True 
+Approval library is blocked                                                              True 
+Checkout-required library is blocked                                                     True 
+Missing minor versions blocks changes                                                    True 
+Insufficient edit permission blocks changes                                              True 
+Changed hub association blocks target                                                    True 
+Concurrent edit after preflight blocks save                                              True 
+Save failure is reported as uncertain write and never published                          True 
+Publish failure retains backup and is not retried                                        True 
+Lost content after save prevents publication                                             True 
+Unexpected publication of a draft fails verification                                     True 
+Default hub discovery excludes hub homepage                                              True 
+IncludeHubSite opts hub homepage into discovery                                          True 
+Hub discovery error reports fatal and makes no writes                                    True 
+Admin connection denial records exact stage and endpoint                                 True 
+Registered hub lookup denial is distinguished from connection failure                    True 
+Hub child discovery denial is distinguished from hub lookup failure                      True 
+Explicit site preview uses no tenant admin connection or discovery calls                 True 
+Reference access denial receives its own stage without admin permission hint             True 
+Explicit targets are deduplicated                                                        True 
+Exclusion is respected                                                                   True 
+Empty explicit selection cannot expand to all hub sites                                  True 
+Mixed tenant target is rejected before authentication                                    True 
+Page URLs are rejected as site selectors                                                 True 
+Customized reference requires reviewed properties for new buttons                        True 
+Reviewed shared properties are used for new buttons                                      True 
+Unknown component title fails without guesses                                            True 
+Unrelated controls survive add with content and relative order                           True 
+Original landing adapter resolves configured non-Home filename                           True 
+Original landing adapter blocks a classic homepage                                       True 
+Original landing adapter blocks homepage outside SitePages                               True 
+Original landing adapter blocks encoded traversal                                        True 
+Landing adapter resolves parent library by GUID instead of server-relative path          True 
+Landing adapter supports a renamed or localized page-library URL                         True 
+Landing adapter rejects a page model from a different library                            True 
+Landing adapter rejects a non-page parent library                                        True 
+Missing homepage fails before a library lookup                                           True 
+Landing adapter rejects a homepage outside the selected web                              True 
+Projected reads explicitly load the numeric ID field and client Id property              True 
+A missing PageId convenience cache does not reject the correct linked item               True 
+Wrong linked item identity is blocked with expected and actual IDs                       True 
+Wrong linked page path is blocked even when numeric IDs agree                            True 
+Equivalent explicit field projections ignore missing bootstrap-only hidden fields        True 
+Snapshot preserves original content when the CSOM-style field dictionary changes later   True 
+Equivalent date offsets GUIDs and content-type representations compare equally           True 
+Fingerprint dates and numbers are independent of the current culture                     True 
+Real canvas changes remain blocked with field names and hashed diagnostics               True 
+Missing explicitly requested fields block with a specific diagnostic                     True 
+File-state version mismatch remains blocked and records the observed version             True 
+Preflight uses frozen snapshots even if both raw item references are the same            True 
+Canvas whitespace remains significant to the concurrency guard                           True 
+Lock reader handles JSON null expansion                                                  True 
+Lock reader handles legacy wrapper null                                                  True 
+Lock reader fails closed on unresolved object                                            True 
+Installed PnP SDK inserts into actual vertical column and serializes it                  True 
+Installed PnP SDK moves existing button and preserves other controls                     True 
+Real installed SDK model validates linked identity with a null PageId cache              True 
+DeviceLogin rejects incompatible ForceAuthentication before connecting                   True 
+Landing adapter uses persisted homepage path and version                                 True 
+
+75/75 passed. Results: workspace

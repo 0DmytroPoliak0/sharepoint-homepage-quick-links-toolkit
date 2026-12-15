@@ -1,0 +1,145 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.addFavourite {
+  padding: 16px;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  background: #f4f7f9;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  min-height: 72px;
+  max-width: 420px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid #d2d0ce;
+  border-radius: 2px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: #0078d4;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.cardMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardLink {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #323130;
+  text-decoration: underline;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    color: "[theme:link, default:#03787c]";
+    color: var(--link);
+  }
+}
+
+.cardInternalIcon {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: #605e5c;
+}
+
+.cardDescription {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #605e5c;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.actionButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #8a8886;
+  background: #fff;
+  color: #323130;
+
+  &:hover:not(:disabled) {
+    border-color: #0078d4;
+    background: #f3f9fd;
+    color: #0078d4;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.actionButtonPrimary {
+  border-color: #0078d4;
+  color: #0078d4;
+}
+
+.helpTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #8a8886;
+  background: #fff;
+  color: #323130;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: default;
+  user-select: none;
+
+  &:hover {
+    border-color: #323130;
+    background: #f3f2f1;
+  }
+}
+
+.emptyConfig {
+  margin: 0;
+  font-size: 14px;
+  color: #605e5c;
+}
+
+.feedback {
+  margin-top: 12px;
+  max-width: 420px;
+}

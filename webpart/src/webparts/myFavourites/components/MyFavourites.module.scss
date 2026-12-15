@@ -1,0 +1,830 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+@import '../../shared/favouritesTheme';
+
+.myFavourites {
+  padding: 16px 0 24px;
+  @include webPartTypography;
+  color: $bodyText;
+  color: var(--bodyText, $bodyText);
+  background: transparent;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 24px;
+}
+
+.headerTitle {
+  margin: 0;
+  padding-top: 1px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: $bodyText;
+  color: var(--bodyText, $bodyText);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.headerToolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.headerActionRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: $link;
+  color: var(--link, $link);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    color: var(--linkHovered, $link);
+
+    .headerActionText {
+      text-decoration: underline;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.headerActionText {
+  display: inline-block;
+}
+
+.headerActionIcon {
+  font-size: 16px;
+  line-height: 16px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.headerActionIconSlot {
+  position: relative;
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerActionIconBadge {
+  position: absolute;
+  right: -3px;
+  bottom: -2px;
+  font-size: 9px;
+  line-height: 1;
+  width: 9px;
+  height: 9px;
+  background: $bodyBackground;
+  background: var(--bodyBackground, $bodyBackground);
+  border-radius: 50%;
+}
+
+.gridSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.reorderHint {
+  margin: 0 0 8px;
+  font-size: inherit;
+  color: $neutralSecondary;
+  color: var(--neutralSecondary, $neutralSecondary);
+}
+
+.tileGrid,
+.catalogGrid {
+  --quick-link-tile-size: 92px;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.tileGridManage,
+.catalogGrid {
+  grid-template-columns: repeat(auto-fill, minmax(0, min(var(--quick-link-tile-size), 100%)));
+  // Size implicit rows to their tiles before limiting the scroll viewport.
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  isolation: isolate;
+}
+
+.tileGridReorderable {
+  max-height: 360px;
+  max-height: min(360px, 48dvh);
+}
+
+.tileGridReorderable,
+.catalogGrid {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 4px 2px 8px;
+}
+
+.tile {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease, background 0.2s ease;
+
+  @include themeTileSurface;
+  border: none;
+}
+
+.tileView {
+  padding: 6px;
+}
+
+.tileManage,
+.catalogCard {
+  --manage-tile-padding: 16px 4px 14px;
+  --manage-control-size: 24px;
+
+  &:hover {
+    transform: none;
+  }
+}
+
+.tileLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  padding: 6px 4px;
+  box-sizing: border-box;
+  min-width: 0;
+
+  &:hover .tileTitle {
+    text-decoration: underline;
+  }
+}
+
+.manageTileBody {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--manage-tile-padding);
+  text-align: center;
+  overflow: hidden;
+}
+
+.tileTitle,
+.manageTileTitle,
+.manageTileDescription {
+  width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.tileTitle {
+  @include themeTileText;
+  font-family: var(--fontFamilyCustomFont500, var(--fontFamilyBase, 'Segoe UI', sans-serif));
+  font-size: var(--fontSizeBase300, 14px);
+  font-weight: var(--fontWeightRegular, 400);
+  font-style: var(--fontStyleRegular, normal);
+}
+
+.manageTileTitle {
+  @include themeTileText;
+  font-family: var(--fontFamilyCustomFont500, var(--fontFamilyBase, 'Segoe UI', sans-serif));
+  font-size: 12px;
+  font-weight: var(--fontWeightRegular, 400);
+  line-height: 12.5px;
+  flex-shrink: 0;
+  -webkit-line-clamp: 4;
+}
+
+.manageTileDescription {
+  @include themeTileMutedText;
+  font-size: 10px;
+  line-height: 11px;
+  -webkit-line-clamp: 1;
+}
+
+.tileTopBar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0;
+}
+
+.tileTopBar .tileActions {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.tileInternalInBar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.tileInternalBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.tileInternalIcon {
+  font-size: 14px;
+  @include themeTileText;
+  line-height: 1;
+}
+
+
+.tileHelp {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  @include themeTileText;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  background: transparent;
+  z-index: 2;
+  cursor: pointer;
+  padding: 0;
+
+  .tileView:hover & {
+    opacity: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.15);
+    opacity: 1;
+  }
+}
+
+.tileHelpGlyph {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid $white;
+  border-color: var(--tileText, $white);
+  border-radius: 50%;
+}
+
+.tileHelpPopover {
+  // Callout handles positioning; this controls the text inside it.
+  box-sizing: border-box;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: $bodyBackground;
+  background: var(--bodyBackground, $bodyBackground);
+  color: $bodyText;
+  color: var(--bodyText, $bodyText);
+  font-size: inherit;
+  line-height: 1.45;
+  white-space: pre-wrap;
+
+  // Wrap long words and URLs instead of widening the popup.
+  overflow-wrap: anywhere;
+}
+
+.tileActions {
+  display: flex;
+  gap: 0;
+}
+
+.tileEdit,
+.tileDelete {
+  width: var(--manage-control-size);
+  height: var(--manage-control-size);
+  padding: 2px 3px;
+  @include themeTileIconButton;
+
+  :global(.ms-Button-flexContainer) {
+    align-items: flex-start;
+    justify-content: flex-end;
+  }
+
+  :global(.ms-Button-icon) {
+    width: 12px;
+    height: 12px;
+    font-size: 12px;
+    line-height: 12px;
+    margin: 0;
+  }
+}
+
+.tileSelected {
+  border-color: $white;
+  border-color: var(--tileText, $white);
+  box-shadow: 0 0 0 2px $white;
+  box-shadow: 0 0 0 2px var(--tileText, $white);
+}
+
+.tileDraggable {
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.tileDragging {
+  opacity: 0.45;
+  transform: scale(0.96);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.tileTouchDragging,
+.tileTouchDragging:hover {
+  // The floating preview moves; keep the original slot steady for hit testing.
+  opacity: 0.3;
+  transform: none;
+}
+
+.tileDropTarget {
+  border-color: $white;
+  border-color: var(--tileText, $white);
+  box-shadow: 0 0 0 2px $white;
+  box-shadow: 0 0 0 2px var(--tileText, $white);
+  background: $themeLight;
+  background: var(--themeLight, $themeLight);
+}
+
+.tileDragHandle {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: var(--manage-control-size);
+  height: var(--manage-control-size);
+  padding: 2px;
+  box-sizing: border-box;
+  @include themeTileMutedText;
+  font-size: 11px;
+  line-height: 1;
+  // Touch dragging starts here; swiping elsewhere still scrolls.
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+
+@media (any-pointer: coarse) {
+  .tileDragHandle {
+    width: 32px;
+  }
+}
+
+.editSection {
+  border: 1px solid $neutralQuaternary;
+  border-color: var(--neutralQuaternary, $neutralQuaternary);
+  border-radius: 4px;
+  padding: 16px;
+  background: $bodyBackground;
+  background: var(--bodyBackground, $bodyBackground);
+}
+
+.tileNewBadge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: #d83b01;
+  color: $white;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.pagerChevron {
+  width: 28px;
+  height: 28px;
+  color: $themePrimary;
+  color: var(--themePrimary, $themePrimary);
+
+  &:disabled {
+    color: $neutralQuaternary;
+    color: var(--neutralQuaternary, $neutralQuaternary);
+  }
+}
+
+.pagerDots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pagerDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid $themePrimary;
+  border-color: var(--themePrimary, $themePrimary);
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    border-color: $themeDark;
+    border-color: var(--themeDark, $themeDark);
+  }
+}
+
+.pagerDotActive {
+  background: $themePrimary;
+  background: var(--themePrimary, $themePrimary);
+  border-color: $themePrimary;
+  border-color: var(--themePrimary, $themePrimary);
+}
+
+.emptyState {
+  color: $neutralSecondary;
+  color: var(--neutralSecondary, $neutralSecondary);
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.manageContent,
+.manageAddSection,
+.manageAddSection > .addFavouritesPivot,
+.addFavouritesPivot > [role='tabpanel'],
+.catalogTab,
+.catalogTab > .addTabPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.manageContent {
+  gap: 20px;
+}
+
+.manageContent > :not(.manageAddSection) {
+  flex-shrink: 0;
+}
+
+.manageAddSection {
+  border-top: 1px solid $neutralQuaternary;
+  border-color: var(--neutralQuaternary, $neutralQuaternary);
+  padding-top: 16px;
+}
+
+.manageAddHeading {
+  margin-bottom: 12px;
+}
+
+.addFavouritesPivot {
+  margin-top: 4px;
+}
+
+.addTabPanel {
+  padding-top: 16px;
+  min-width: 0;
+}
+
+.manualFormActions {
+  margin-top: 20px;
+}
+
+.internalCheckbox {
+  margin-bottom: 4px;
+}
+
+.catalogGrid {
+  // Keep a full row reachable even when the panel itself needs to scroll.
+  flex: 1 1 0px;
+  margin-top: 12px;
+
+  &:not(:empty) {
+    min-height: calc(var(--quick-link-tile-size) + 12px);
+  }
+}
+
+.catalogCard {
+  &:hover,
+  &:focus-within {
+    .catalogCardHelp {
+      opacity: 1;
+    }
+  }
+}
+
+.catalogCardMain {
+  border: none;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+}
+
+.catalogCardAdd {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 12px;
+  line-height: 1;
+  @include themeTileText;
+}
+
+.catalogCardHelp {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--manage-control-size);
+  height: var(--manage-control-size);
+  padding: 2px 3px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  @include themeTileText;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  background: transparent;
+
+  .tileHelpGlyph {
+    width: 14px;
+    height: 14px;
+    font-size: 10px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.catalogEmpty {
+  padding: 12px 4px;
+  color: $neutralSecondary;
+  color: var(--neutralSecondary, $neutralSecondary);
+  margin: 12px 0 0;
+}
+
+// Keep Manage aligned right after removing the heading.
+.headerToolbar {
+  margin-left: auto;
+}
+
+// Raise the active tile so its tooltip clears neighbouring badges.
+.tileView {
+  z-index: 0;
+
+  &:hover,
+  &:focus-within {
+    z-index: 3;
+  }
+}
+
+// Compact square homepage tiles with up to four title lines.
+.tileGridView .tile {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+}
+
+.tileView .tileLink {
+  padding: 0 6px;
+}
+
+.tileView .tileTitle {
+  line-height: calc(var(--lineHeightBase300, 20px) * 0.9);
+  -webkit-line-clamp: 4;
+  flex-shrink: 0;
+}
+
+// Homepage Manage control: use page typography and normal text colour.
+.header .headerActionRow {
+  font-family: var(
+    --fontFamilyCustomFont500,
+    var(--fontFamilyBase, 'Segoe UI', sans-serif)
+  );
+  font-size: var(--fontSizeBase300, 14px);
+  font-weight: var(--fontWeightRegular, 400);
+  line-height: var(--lineHeightBase300, 20px);
+  color: var(--bodyText, #323130);
+
+  &:hover:not(:disabled) {
+    color: var(--bodyText, #323130);
+  }
+}
+
+@media (max-width: 600px), (hover: none) and (pointer: coarse) {
+  .tileView .tileLink {
+    padding: 6px;
+  }
+
+  .tileView .tileTitle {
+    font-size: 13px;
+    line-height: 14px;
+  }
+
+  .tileHasHelp.tileView .tileLink {
+    padding-bottom: 28px;
+  }
+
+  .tileHasHelp.tileView .tileTitle {
+    -webkit-line-clamp: 3;
+  }
+
+  .tileHasNew.tileView .tileLink {
+    padding-top: 19px;
+  }
+
+  .tileHelp {
+    right: 0;
+    bottom: 0;
+    width: 32px;
+    height: 28px;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 4px;
+    opacity: 1;
+
+    .tileHelpGlyph {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .pagerDots {
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .pagerChevron {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+  }
+
+  .pagerDot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+
+    &::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      box-sizing: border-box;
+      border: 1px solid $themePrimary;
+      border-color: var(--themePrimary, $themePrimary);
+      border-radius: 50%;
+    }
+  }
+
+  .pagerDotActive::after {
+    background: $themePrimary;
+    background: var(--themePrimary, $themePrimary);
+  }
+
+  .tileEdit,
+  .tileDelete,
+  .catalogCardHelp {
+    width: 30px;
+  }
+
+  .catalogCardHelp {
+    opacity: 1;
+  }
+
+  // Allow the Manage control to fit within a narrow page.
+  .headerToolbar {
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .headerActionRow {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+  }
+
+  // Keep both Add tabs visible by wrapping onto another row.
+  .addFavouritesPivot :global(.ms-Pivot) {
+    display: flex;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .addFavouritesPivot :global(.ms-Pivot-link) {
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .catalogCard {
+    transition: none;
+  }
+}
